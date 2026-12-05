@@ -237,7 +237,10 @@ export default function HomePage() {
         ) : !selectedPatient ? (
           <div className="card max-w-lg mx-auto my-12 p-6 text-sm text-muted space-y-3">
             <p className="font-semibold text-ink">{health ? "Carregando…" : "Aguardando o servidor do AcolheZap"}</p>
-            {!health && (
+            {!health && !/localhost|127\.0\.0\.1/.test(API_BASE) && (
+              <p>O servidor gratuito desliga quando fica sem uso e pode levar até 1 minuto para acordar. Esta tela atualiza sozinha.</p>
+            )}
+            {!health && /localhost|127\.0\.0\.1/.test(API_BASE) && (
               <>
                 <p>Inicie o back-end na pasta backend/ e esta tela atualiza sozinha:</p>
                 <code className="block bg-canvas rounded-lg p-2.5 text-xs text-ink">
